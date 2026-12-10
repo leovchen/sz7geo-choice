@@ -637,7 +637,7 @@ footer b{color:var(--ink2)}
   <button class="back" onclick="goBack()">返回上一层</button>
   <div class="srchbar">
     <svg class="ic lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="srchInput" type="search" placeholder="输入关键词，如：丝绸之路、商鞅、汉武帝、分封" autocomplete="off" spellcheck="false">
+    <input id="srchInput" type="search" placeholder="输入关键词，如：等高线、气候类型、板块、人口" autocomplete="off" spellcheck="false">
     <button class="srchclr" id="srchClr" onclick="clearSearch()" title="清空">✕</button>
   </div>
   <div class="srchfilters" id="srchFilters"></div>
@@ -1325,7 +1325,7 @@ function renderTipPreview(){
   const T=[['审题','黄金三步','看设问词定方向，圈限定词划边界，判题型套模板。'],
            ['题型','八大打法','识记、因果、材料、表格、图片、比较、概念、组合。'],
            ['排除','三板斧','绝对化先怀疑，张冠李戴划掉，时序错位秒杀。'],
-           ['易错','陷阱速查','打制／磨制、分封／郡县、甲骨／金文等 12 组高频互换。']];
+           ['易错','陷阱速查','山脊／山谷、自转／公转、比例尺大／小等 12 组高频互换。']];
   $('tipPreview').innerHTML=T.map(t=>'<button class="tile" onclick="go(\'tips\')"><b>'+t[0]+' · '+t[1]+'</b><span>'+t[2]+'</span></button>').join('');
 }
 
