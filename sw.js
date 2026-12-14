@@ -6,18 +6,17 @@
      · x 解析片 / images 配图      → 用的时候才缓存（stale-while-revalidate）
      · 导航请求                    → network-first，离线回落缓存
    版本号必须随构建同步，否则旧缓存不会失效。 */
-const BUILD = '2026-12-14-n';
+const BUILD = '2026-12-14-o';
 const CORE_CACHE  = 'sz7dgeo-core-'  + BUILD;
 const DATA_CACHE  = 'sz7dgeo-data-'  + BUILD;
 const IMG_CACHE   = 'sz7dgeo-img-'   + BUILD;
 
 /* install 阶段必缓存：只放"打开就能用"的最小集合，避免拖慢安装 */
+/* 只预缓存导航壳：meta/dict 已内联进 HTML，数据走 fastly CDN、图片走 gcore CDN，
+   都不再需要同源预缓存；若在这里等 github.io 的慢资源，install 会卡十几秒导致 SW 不激活。 */
 const CORE_ASSETS = [
   './',
-  './index.html',
-  './data/meta.js',
-  './data/dict.js',
-  './images/cover.webp'
+  './index.html'
 ];
 /* 核心分片不在安装期预取：否则和首屏抢带宽（5 片 290KB）。
    改为运行时首次请求时缓存，用户第二次打开就是秒开。 */
