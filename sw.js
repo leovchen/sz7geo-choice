@@ -6,7 +6,7 @@
      · x 解析片 / images 配图      → 用的时候才缓存（stale-while-revalidate）
      · 导航请求                    → network-first，离线回落缓存
    版本号必须随构建同步，否则旧缓存不会失效。 */
-const BUILD = '2026-12-14-g';
+const BUILD = '2026-12-14-h';
 const CORE_CACHE  = 'sz7dgeo-core-'  + BUILD;
 const DATA_CACHE  = 'sz7dgeo-data-'  + BUILD;
 const IMG_CACHE   = 'sz7dgeo-img-'   + BUILD;
@@ -76,7 +76,9 @@ function warm(alsoExpl) {
       }
     };
     await push(WARM_ASSETS);
-    if (alsoExpl !== false) await push(allExplPaths());
+    // 解析片 1MB：默认不预热，看解析时按需取并缓存即可；
+    // 后台全量预热会和首题/图片抢带宽，慢网下反而更慢。
+    if (alsoExpl === true) await push(allExplPaths());
   })().catch(() => {});
   return _warming;
 }
@@ -113,12 +115,11 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => {
       const c = await caches.open(CORE_CACHE);
       const cached = (await c.match('./index.html')) || (await c.match('./'));
-      const net = fetch(req).then(f => {
-        if (f && f.ok) c.put('./index.html', f.clone()).catch(() => {});
-        return f;
-      }).catch(() => null);
-      if (cached) { net.catch(() => {}); return cached; }   // 有缓存立回
-      const fresh = await net;
+      // 有缓存直接返回，不再每次导航都后台重拉 HTML：
+      // 版本升级靠 BUILD 换缓存名 + install 预缓存，不靠导航 revalidate。
+      if (cached) return cached;
+      const fresh = await fetch(req).catch(() => null);
+      if (fresh && fresh.ok) c.put('./index.html', fresh.clone()).catch(() => {});
       return fresh || Response.error();
     })());
     return;
@@ -144,17 +145,15 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  /* ③ 图片：cache-first + 后台刷新（图不常变，优先快） */
+  /* ③ 图片：纯 cache-first。
+     文件名带卷级内容 hash（p<md5>_…），内容永不原地变化；缓存名又按 BUILD 分版本，
+     所以命中后无需再发网络请求。旧逻辑每次命中都后台 fetch 一次，等于流量翻倍。 */
   if (kind === 'img') {
     e.respondWith((async () => {
       const c = await caches.open(IMG_CACHE);
       const key = normReq(req);
       const hit = await c.match(key);
-      if (hit) {
-        // 后台静默更新，不阻塞返回
-        fetch(req).then(f => { if (f && f.ok) c.put(key, f.clone()); }).catch(() => {});
-        return hit;
-      }
+      if (hit) return hit;
       try {
         const fresh = await fetch(req);
         if (fresh && fresh.ok) c.put(key, fresh.clone()).catch(() => {});
