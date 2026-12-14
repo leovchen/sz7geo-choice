@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14-e">
+<meta name="build" content="2026-12-14-f">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>深圳七上地理 · 期末选择题题库</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261214e" defer></script>
+<script src="data/meta.js?v=20261214f" defer></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -1026,7 +1026,7 @@ async function fetchJS(url,globalName){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261214e');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261214f');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -1034,7 +1034,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261214e','QC_'+u).then(()=>{
+  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261214f','QC_'+u).then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1089,7 +1089,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261214e').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261214f').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1112,7 +1112,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261214e','QD_'+u).then(()=>{
+  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261214f','QD_'+u).then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1124,7 +1124,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261214e','QX_'+c).then(()=>{
+  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261214f','QX_'+c).then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -1394,12 +1394,22 @@ async function resumeQuiz(){
 /* 预取下一组：抽好题号 -> 立刻在后台把题干/详情/图片拉进缓存，
    用户做完这一组时下一组已就绪，点“下一组”不用等 */
 const _NEXT={ids:null,title:'',sub:''};
+/* 随机练习已抽过的题：本轮内不重复；整库不足时自动开新一轮 */
+const _RANDOM_USED=new Set();
+function pickRandomGroup(n,exclude){
+  const ex=new Set(exclude||[]);
+  let pool=Q.filter(q=>!ex.has(q.id));
+  if(pool.length<n){_RANDOM_USED.clear();pool=Q.filter(q=>!ex.has(q.id));}
+  if(pool.length<n)pool=Q.slice();
+  return pool.sort(()=>Math.random()-.5).slice(0,n).map(q=>q.id);
+}
 function prepNextGroup(n,title,sub){
   if(!indexReady())return;
-  const used=new Set(QZ.list.map(x=>x.id));
-  const pool=Q.filter(q=>!used.has(q.id));
-  if(pool.length<2)return;
-  const ids=pool.sort(()=>Math.random()-.5).slice(0,n).map(q=>q.id);
+  const used=new Set((QZ.list||[]).map(x=>x.id));
+  _RANDOM_USED.forEach(id=>used.add(id));
+  const ids=pickRandomGroup(n,used);
+  if(ids.length<2)return;
+  ids.forEach(id=>_RANDOM_USED.add(id));
   /* 后台补齐剩余的片（不抢首题带宽） */
   setTimeout(()=>{ if(!indexReady()) ready().catch(()=>{}); },2500);
   _NEXT.ids=ids;_NEXT.title=title;_NEXT.sub=sub;
@@ -1419,14 +1429,24 @@ function _pfOne(s){
   const im=new Image();im.decoding='async';im.src=u;
 }
 function nextGroup(){
-  const ids=QZ.nextIds;
+  const n=QZ._groupN||QZ.list.length||50;
+  const cur=new Set((QZ.list||[]).map(q=>q.id));
+  let ids=QZ.nextIds;
+  /* 预取失败、被别的模式覆盖、或预取批次与当前组有重复时，现场重抽一组 */
+  if(!ids||!ids.length||ids.some(id=>cur.has(id))){
+    const ex=new Set(cur);_RANDOM_USED.forEach(id=>ex.add(id));
+    ids=pickRandomGroup(n,ex);
+  }
   if(!ids||!ids.length){toast('这一轮已经刷完了');return;}
-  const t=QZ.nextTitle||QZ.title, sb=QZ.nextSub||QZ.sub;
-  const mode=QZ.mode, gN=QZ._groupN;
+  ids.forEach(id=>_RANDOM_USED.add(id));
+  const isRand=QZ.mode==='random';
+  const t=isRand?('随机练习 · 下一组'):(QZ.nextTitle||QZ.title);
+  const sb=isRand?('从剩余题目再抽 '+ids.length+' 题'):(QZ.nextSub||QZ.sub);
+  const mode=QZ.mode, from=QZ.from, label=QZ.label;
   _NEXT.ids=null;_NEXT.title='';_NEXT.sub='';
-  QZ.nextIds=null;QZ.nextTitle='';
-  QZ.mode=mode;QZ._groupN=gN;
-  startQuiz(ids,t,sb,QZ.from,QZ.label);
+  QZ.nextIds=null;QZ.nextTitle='';QZ.nextSub='';
+  QZ.mode=mode;QZ._groupN=n;
+  startQuiz(ids,t,sb,from,label);
 }
 /* 索引就绪闸门：入口统一 await 它，避免点下去只弹一句提示 */
 let _idxReady=null;
@@ -1478,7 +1498,7 @@ function startQuiz(ids,title,sub,from,label){
     firstDetail.then(()=>{ setTimeout(()=>{ if(QZ.list&&QZ.list[0]) renderQ(); },0); });
     const mode=(QZ&&QZ.mode)||'', gN=(QZ&&QZ._groupN)||0;
     // 预取槽里的题，若正好是本组大小，沿用（"下一组"点下去即刻可用）
-    const pre=(_NEXT.ids&&_NEXT.ids.length===ids.length)?_NEXT.ids:null;
+    const pre=(QZ.mode==='random'&&_NEXT.ids&&_NEXT.ids.length===ids.length)?_NEXT.ids:null;
     QZ={list:ids.map(id=>BY_ID[id]),i:0,answers:{},title:title,sub:sub,from:from||'home',
        label:label||'返回上一层',nextIds:pre,nextTitle:pre?_NEXT.title:'',nextSub:pre?_NEXT.sub:'',
        mode:mode,_groupN:gN};
@@ -1827,13 +1847,14 @@ function showResult(){
       '<span style="width:26px;text-align:right;font-variant-numeric:tabular-nums">'+buckets[i]+'</span></div>').join('')+
     '<div style="font-size:12px;color:var(--ink4);margin-top:6px">深圳卷选择题平均约 40—50 秒一题，超过 2 分钟的要复盘是卡在材料读不懂还是知识点没记住。</div></div>'+
     '<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">'+
-    (QZ.nextIds&&QZ.nextIds.length?
-      '<button class="btn pri sm" onclick="nextGroup()">下一组 '+QZ.nextIds.length+' 题 →</button>': '')+
-    '<button class="btn '+(QZ.nextIds&&QZ.nextIds.length?'gho':'pri')+' sm" onclick="retry()">再做一遍</button>'+
+    (QZ.mode==='random'||(QZ.nextIds&&QZ.nextIds.length)?
+      '<button class="btn pri sm" onclick="nextGroup()">下一组'+(QZ.mode==='random'?(QZ._groupN||50):QZ.nextIds.length)+'题 →</button>': '')+
+    '<button class="btn '+((QZ.mode==='random'||(QZ.nextIds&&QZ.nextIds.length))?'gho':'pri')+' sm" onclick="retry()">再做一遍</button>'+
     '<button class="btn gho sm" onclick="openWrongPage()">看错题本</button>'+
     '<button class="btn gho sm" onclick="goBack()">返回上一层</button></div>'+
-    (QZ.nextIds&&QZ.nextIds.length?
-      '<div style="font-size:11.5px;color:var(--ink4);margin-top:9px">下一组已提前加载好，点开即用，不用等。</div>':'');
+    ((QZ.nextIds&&QZ.nextIds.length)?
+      '<div style="font-size:11.5px;color:var(--ink4);margin-top:9px">下一组已提前加载好，点开即用，不用等。</div>':
+      (QZ.mode==='random'?'<div style="font-size:11.5px;color:var(--ink4);margin-top:9px">点按即从剩余题目现场抽一组新题，本轮不重复。</div>':''));
   $('qzContent').innerHTML='';
   $('qnav').classList.remove('on');
   $('qzProg').textContent=n+' / '+n;$('qzBar').style.width='100%';
@@ -2080,6 +2101,8 @@ async function startRandom(n){
   const ids=pool.sort(()=>Math.random()-.5).slice(0,n).map(q=>q.id);
   /* 后台补齐剩余的片（不抢首题带宽） */
   setTimeout(()=>{ if(!indexReady()) ready().catch(()=>{}); },2500);
+  _RANDOM_USED.clear();ids.forEach(id=>_RANDOM_USED.add(id));
+  _NEXT.ids=null;_NEXT.title='';_NEXT.sub='';
   QZ.mode='random';QZ._groupN=n;
   startQuiz(ids,'随机练习','从全库抽 '+ids.length+' 题自测','home','返回首页');
   // 立刻开始为下一组预热（不等做完）
