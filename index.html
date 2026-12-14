@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-14-g">
+<meta name="build" content="2026-12-14-h">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>深圳七上地理 · 期末选择题题库</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261214g" defer></script>
+<script src="data/meta.js?v=20261214h" defer></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -1029,7 +1029,7 @@ async function fetchJS(url,globalName){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261214g');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261214h');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -1037,7 +1037,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261214g','QC_'+u).then(()=>{
+  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261214h','QC_'+u).then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1092,7 +1092,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261214g').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261214h').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1115,7 +1115,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261214g','QD_'+u).then(()=>{
+  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261214h','QD_'+u).then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1127,7 +1127,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261214g','QX_'+c).then(()=>{
+  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261214h','QX_'+c).then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -1419,12 +1419,13 @@ function prepNextGroup(n,title,sub){
   QZ.nextIds=ids;QZ.nextTitle=title;QZ.nextSub=sub;
   setTimeout(()=>{
     ensureDetail(ids).catch(()=>{});
-    ids.forEach(id=>{
+    /* 只预热下一组首 2 题的图：整组 50 题全部预取曾一次发出 90+ 图片请求，
+       慢网下把当前题和结算页都拖住；切组时其余图按需加载即可。 */
+    ids.slice(0,2).forEach(id=>{
       const q=BY_ID[id];if(!q)return;
       (q.stemImg||[]).concat(q.bodyImg||[]).forEach(_pfOne);
       (q.optImg||[]).forEach(g=>g.forEach(_pfOne));
     });
-    (window['QT_'+0]||[]);
   },260);
 }
 function _pfOne(s){
@@ -1508,7 +1509,7 @@ function startQuiz(ids,title,sub,from,label){
     $('qzTitle').textContent=title;$('qzSub').textContent=sub;
     $('qzResult').classList.remove('on');
     $('quizBack').textContent=QZ.label;
-    go('quiz');timerStart();renderQ();
+    go('quiz');timerStart();renderQ();warmSW();
     // 随机分组模式：这一组刚开始就去准备"下一组"，做完点按钮是瞬时的
     if(QZ.mode==='random'&&QZ._groupN&&!QZ.nextIds){
       const n=QZ._groupN;
@@ -2439,26 +2440,24 @@ function initSW(){
   });
 }
 
-window.addEventListener('DOMContentLoaded',()=>{
-  initSW();
-  // 1) 先用 4KB meta 把首页渲染出来（零等待）
-  const okMeta=renderMeta();
-  if(!okMeta)console.warn('meta 未加载，首页统计为空');
-  // 2) 索引不阻塞首屏：等首屏画完、浏览器空闲时再后台预热，
-  //    这样用户点入口时多半已就绪；入口本身也会 await ready()，不会卡住
-  if(indexReady())return;
-  document.documentElement.classList.add('lazy');
-  const warm=()=>{
-    if(!indexReady()) ready().catch(()=>{});
-    // 顺带让 SW 把 d/t 数据层也补进缓存（下次拿题瞬时）
+let _swWarmed=false;
+function warmSW(){
+  if(_swWarmed)return;_swWarmed=true;
+  // 首题已经出来后再预热缓存，避免和首屏/首题抢带宽
+  setTimeout(()=>{
     try{ if(navigator.serviceWorker&&navigator.serviceWorker.controller)
       navigator.serviceWorker.controller.postMessage({type:'warm'}); }catch(e){}
-  };
-  if('requestIdleCallback' in window){
-    requestIdleCallback(warm,{timeout:2500});
-  }else{
-    setTimeout(warm,800);
-  }
+  },1500);
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  initSW();
+  // 首页只依赖 4KB meta.js：统计、单元、榜单、名校、续做条全部立即渲染。
+  // 旧逻辑在空闲时后台拉 5 片核心索引 + 让 SW 预热 d/t/x 全量数据，
+  // 慢网下正好和用户第一次点击抢带宽（实测首题 11.8 秒）。
+  // 现在各入口自己按需 ready()/ensureIndex()；SW 预热推迟到首题渲染之后。
+  const okMeta=renderMeta();
+  if(!okMeta)console.warn('meta 未加载，首页统计为空');
+  if(!indexReady())document.documentElement.classList.add('lazy');
 });
 </script>
 </body>
