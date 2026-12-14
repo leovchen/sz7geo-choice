@@ -6,7 +6,7 @@
      · x 解析片 / images 配图      → 用的时候才缓存（stale-while-revalidate）
      · 导航请求                    → network-first，离线回落缓存
    版本号必须随构建同步，否则旧缓存不会失效。 */
-const BUILD = '2026-12-14-c';
+const BUILD = '2026-12-14-d';
 const CORE_CACHE  = 'sz7dgeo-core-'  + BUILD;
 const DATA_CACHE  = 'sz7dgeo-data-'  + BUILD;
 const IMG_CACHE   = 'sz7dgeo-img-'   + BUILD;
@@ -42,7 +42,9 @@ self.addEventListener('activate', e => {
     // 清掉所有非当前版本的缓存
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter(k => k.startsWith('sz7h-') && ![CORE_CACHE, DATA_CACHE, IMG_CACHE].includes(k))
+      // 清掉本项目所有旧版本缓存（前缀 sz7dgeo-），否则升级 BUILD 后
+      // 旧缓存永不失效，老用户会一直拿到旧的 index.html/数据/图片而显示异常。
+      .filter(k => k.startsWith('sz7dgeo-') && ![CORE_CACHE, DATA_CACHE, IMG_CACHE].includes(k))
       .map(k => caches.delete(k)));
     await self.clients.claim();
     /* 不再在激活后立刻拉 d/t：那会和首屏/首题抢带宽。
